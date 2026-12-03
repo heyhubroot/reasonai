@@ -1,7 +1,9 @@
 import Link from "next/link";
+import SiteLayout from "./(site)/layout";
 
 export default function NotFound() {
   return (
+    <SiteLayout>
     <section className="page-hero" style={{ borderBottom: 0 }}>
       <div className="container nf">
         <p className="eyebrow-pill">
@@ -23,5 +25,6 @@ export default function NotFound() {
         </p>
       </div>
     </section>
+    </SiteLayout>
   );
 }

@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { site } from "@/config/site";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import { MotionProvider } from "@/components/MotionProvider";
 import { RevealObserver } from "@/components/Reveal";
 import { themeInitScript } from "@/components/Theme";
@@ -45,14 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <MotionProvider>
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
-        </MotionProvider>
+        {/* Header, footer and <main> live in each route group's layout: (site) for the portfolio, outbound for the demo. */}
+        <MotionProvider>{children}</MotionProvider>
         <RevealObserver />
       </body>
     </html>

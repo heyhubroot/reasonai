@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Button } from "./ui";
 
 const cols = [
@@ -49,7 +48,7 @@ export function Footer() {
         <div className="rs-foot__bottom">
           <p>© 2026 Reason</p>
           <p>
-            A concept product designed by <Link href="/">Hubroot</Link>.
+            A concept product designed by Hubroot.
           </p>
         </div>
       </div>

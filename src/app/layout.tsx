@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { site } from "@/config/site";
+import { Newsreader } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
 import { RevealObserver } from "@/components/Reveal";
-import { themeInitScript } from "@/components/Theme";
+import { Nav } from "@/components/outbound/Nav";
+import { Footer } from "@/components/outbound/Footer";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
-import "@/styles/components.css";
+import "@/styles/outbound.css";
 
-/** Host Grotesk, self-hosted. The single typeface for the whole site. */
+/** Host Grotesk for UI and body, Newsreader for section headings. */
 const host = localFont({
   src: [
     { path: "../fonts/HostGrotesk-Regular.ttf", weight: "400", style: "normal" },
@@ -20,31 +21,35 @@ const host = localFont({
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "sans-serif"],
 });
+const serif = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: `${site.name} · ${site.title}`, template: `%s · ${site.name}` },
-  description: site.description,
-  openGraph: { title: `${site.name} · ${site.title}`, description: site.description, type: "website" },
-  twitter: { card: "summary", creator: site.contact.x.handle },
+  title: { default: "Reason · Stop guessing who to email", template: "%s · Reason" },
+  description: "Find the prospects worth pursuing, understand why they're a fit, and turn that intelligence into relevant outreach.",
+  // Concept product: keep it out of search results.
+  robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfe" },
-    { media: "(prefers-color-scheme: dark)", color: "#070b26" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#fbfaf7" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={host.variable} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${host.variable} ${serif.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Reveal CSS only hides content once JS is known to be running. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
-        {/* Header, footer and <main> live in each route group's layout: (site) for the portfolio, outbound for the demo. */}
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <div className="rs">
+            <a href="#rs-main" className="rs-skip">
+              Skip to content
+            </a>
+            <Nav />
+            <main id="rs-main">{children}</main>
+            <Footer />
+          </div>
+        </MotionProvider>
         <RevealObserver />
       </body>
     </html>

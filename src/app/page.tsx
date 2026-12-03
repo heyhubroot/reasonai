@@ -9,7 +9,7 @@ import { Integrations } from "@/components/outbound/Integrations";
 import { FinalScene } from "@/components/outbound/product/FinalScene";
 
 /** A product tour disguised as a website: input → intelligence → decision → action → result. */
-export default function OutboundPage() {
+export default function Home() {
   return (
     <>
       <Hero />

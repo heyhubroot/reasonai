@@ -12,7 +12,7 @@ export function Nav() {
   return (
     <header className="rs-nav">
       <div className="rs-wrap rs-nav__in">
-        <Link href="/outbound" aria-label="Reason home">
+        <Link href="/" aria-label="Reason home">
           <Logo />
         </Link>
         <nav aria-label="Primary" className="rs-nav__links">

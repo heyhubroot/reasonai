@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Newsreader } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
 import { RevealObserver } from "@/components/Reveal";
 import { Nav } from "@/components/outbound/Nav";
@@ -9,7 +8,7 @@ import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/outbound.css";
 
-/** Host Grotesk for UI and body, Newsreader for section headings. */
+/** Host Grotesk carries every piece of text, headings included. */
 const host = localFont({
   src: [
     { path: "../fonts/HostGrotesk-Regular.ttf", weight: "400", style: "normal" },
@@ -21,7 +20,6 @@ const host = localFont({
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "sans-serif"],
 });
-const serif = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Reason · Stop guessing who to email", template: "%s · Reason" },
@@ -34,7 +32,7 @@ export const viewport: Viewport = { themeColor: "#fbfaf7" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={`${host.variable} ${serif.variable}`}>
+    <html lang="en" data-theme="light" className={host.variable} suppressHydrationWarning>
       <head>
         {/* Reveal CSS only hides content once JS is known to be running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

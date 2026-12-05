@@ -124,7 +124,7 @@ function SceneContent({ i }: { i: number }) {
   if (i === 4)
     return (
       <div className="fs-reply">
-        <span className="rs-avatar">PR</span>
+        <img className="rs-avatar" src="/img/face-priya.jpg" alt="" width={36} height={36} />
         <div>
           <p className="fs-line">“This is timely. Could you do Thursday afternoon?”</p>
           <p className="fs-intent">

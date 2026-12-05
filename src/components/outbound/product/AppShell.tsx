@@ -5,7 +5,7 @@ import { AnimatePresence, m } from "framer-motion";
 export type NavId = "overview" | "prospects" | "intelligence" | "campaigns" | "replies" | "analytics";
 
 const s = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-const icons: Record<NavId, React.ReactNode> = {
+export const icons: Record<NavId, React.ReactNode> = {
   overview: <path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" {...s} />,
   prospects: (
     <>

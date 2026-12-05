@@ -19,7 +19,7 @@ export function Button({
   );
 }
 
-/** Section heading block. Serif title, plain lede. */
+/** Section heading block. Bold title, plain lede. */
 export function SectionHead({
   title,
   children,

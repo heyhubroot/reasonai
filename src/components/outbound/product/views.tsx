@@ -525,9 +525,7 @@ export function RepliesView() {
       {cat === "Interested" ? (
         <article className="rs-thread" aria-label="Reply from Dr. Priya Raman">
           <header>
-            <span className="rs-avatar" aria-hidden="true">
-              PR
-            </span>
+            <img className="rs-avatar" src="/img/face-priya.jpg" alt="" width={36} height={36} />
             <div>
               <strong>Dr. Priya Raman</strong>
               <span>BrightSmile Dental</span>

@@ -5,6 +5,7 @@ import { ProductTour } from "@/components/outbound/product/ProductTour";
 import { Channels } from "@/components/outbound/product/Channels";
 import { Security } from "@/components/outbound/Security";
 import { Results } from "@/components/outbound/Results";
+import { Stories } from "@/components/outbound/Stories";
 import { Integrations } from "@/components/outbound/Integrations";
 import { FinalScene } from "@/components/outbound/product/FinalScene";
 
@@ -19,6 +20,7 @@ export default function Home() {
       <Channels />
       <Security />
       <Results />
+      <Stories />
       <Integrations />
       <FinalScene />
     </>
